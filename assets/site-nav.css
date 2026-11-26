@@ -1,0 +1,106 @@
+/* Shared ecosystem navigation contract. Keep identical across the four sites. */
+:root {
+  --ecosystem-max: 38rem;
+  --ecosystem-gap: 0.25rem;
+  --ecosystem-padding: 0.25rem;
+  --ecosystem-item-height: 2.75rem;
+  --ecosystem-radius: 1rem;
+}
+
+html[data-site] .hub-header,
+html[data-site] .ds-header {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, var(--ecosystem-max)) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(0.5rem, 1.5vw, 1.5rem);
+  block-size: auto;
+  min-block-size: 5.5rem;
+  padding: 0.75rem clamp(1rem, 3vw, 3rem);
+  z-index: 920;
+}
+
+html[data-site] .hub-header-actions,
+html[data-site] .ds-header-controls { justify-self: end; }
+
+html[data-site] #ds-mini-graph {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--ecosystem-gap);
+  inline-size: 100%;
+  padding: var(--ecosystem-padding);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--ecosystem-radius);
+  background: var(--bg-surface);
+  overflow: visible;
+  isolation: isolate;
+}
+
+html[data-site] #ds-mini-graph .ds-mini-edge,
+html[data-site] #ds-mini-graph .ds-mini-dot { display: none; }
+
+html[data-site] #ds-mini-graph .ds-mini-node {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  min-inline-size: 0;
+  min-block-size: var(--ecosystem-item-height);
+  padding: 0.25rem;
+  border: 1px solid transparent;
+  border-radius: calc(var(--ecosystem-radius) - var(--ecosystem-padding));
+  font-size: clamp(0.75rem, 0.9vw, 0.875rem);
+  line-height: 1.25;
+  font-weight: 600;
+  text-align: center;
+  white-space: normal;
+  color: var(--ink-muted);
+  transition: color 180ms ease, background-color 180ms ease;
+}
+
+html[data-site] #ds-mini-graph .ds-mini-node:hover {
+  background: var(--bg-sunken);
+  color: var(--ink);
+}
+
+html[data-site] #ds-mini-graph .ds-mini-node[aria-current="page"] {
+  color: var(--ink-on-accent);
+  background: var(--site-accent);
+  border-color: transparent;
+}
+
+html[data-site="hub"] .hub-header-actions > .hub-pill-cta { display: none; }
+html[data-site="hub"] .hub-desktop-controls { display: flex; gap: 0.5rem; }
+html[data-site="hub"] .hub-mobile-menu-btn { display: inline-flex; align-items: center; justify-content: center; }
+html[data-site="hub"] .hub-brand { font-size: 1rem; }
+
+@media (min-width: 1100px) {
+  html[data-site="hub"] .hub-mobile-menu-btn { display: none; }
+}
+
+@media (max-width: 1099px) {
+  html[data-site] { --header-h: 9rem; }
+  html[data-site] .hub-header,
+  html[data-site] .ds-header {
+    grid-template-columns: minmax(0, 1fr) auto;
+    min-block-size: var(--header-h);
+    gap: 0.5rem;
+    padding-block: 0.75rem;
+    background: var(--bg-paper);
+  }
+  html[data-site] #ds-mini-graph {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    max-inline-size: var(--ecosystem-max);
+    justify-self: center;
+  }
+  html[data-site] #ds-mini-graph .ds-mini-node { font-size: 0.8125rem; }
+}
+
+@media (max-width: 399px) {
+  html[data-site="hub"] .hub-brand { gap: 0.5rem; font-size: 0.875rem; }
+  html[data-site="hub"] .hub-header-actions { gap: 0.25rem; }
+  html[data-site] #ds-mini-graph .ds-mini-node { font-size: 0.75rem; }
+}

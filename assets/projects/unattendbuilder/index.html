@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light" data-site="unattend">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UnattendBuilder - Windows Answer Files &amp; Ventoy Setup</title>
+  <meta name="description" content="Explore UnattendBuilder through an interactive demo. Prepare and validate Windows 10/11 autounattend.xml files in 16 configuration sections, with Ventoy USB integration.">
+  <meta name="author" content="Esam Haraz">
+  <meta name="theme-color" content="#faf5ee">
+  <link rel="canonical" href="https://esam-haraz.github.io/Desktop-Tools/assets/projects/unattendbuilder/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="UnattendBuilder - Configure Windows Before Installation">
+  <meta property="og:description" content="16 configuration sections, XML preview and validation, and Ventoy USB integration. Disk selection and partitioning remain manual.">
+  <meta property="og:url" content="https://esam-haraz.github.io/Desktop-Tools/assets/projects/unattendbuilder/">
+  <meta property="og:image" content="https://esam-haraz.github.io/Desktop-Tools/assets/work/unattendbuilder.webp">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="687">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="UnattendBuilder - Windows Answer Files &amp; Ventoy">
+  <meta name="twitter:image" content="https://esam-haraz.github.io/Desktop-Tools/assets/work/unattendbuilder.webp">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="../../ds.css">
+  <link rel="stylesheet" href="../../desktop.css">
+  <link rel="stylesheet" href="../../site-nav.css">
+  <link rel="stylesheet" href="./unattendbuilder.css">
+  <script>
+    window.SITE_CONFIG={currentSiteId:"desktop-tools",sitesGraph:[
+      {id:"hub",labelEn:"Services Hub",labelAr:"الخدمات",url:"https://esam-haraz.github.io/hub/"},
+      {id:"desktop-tools",labelEn:"Desktop Tools",labelAr:"أدوات ويندوز",url:"../../../"},
+      {id:"data",labelEn:"Data Analysis",labelAr:"تحليل البيانات",url:"https://esam-haraz.github.io/Data-Analysis/"},
+      {id:"portfolio",labelEn:"Portfolio",labelAr:"الملف المهني",url:"https://esam-haraz.github.io/portfolio/"}]};
+    try {
+      const theme=localStorage.getItem("esam_ds_theme_v1");
+      document.documentElement.dataset.theme=theme==="dark"||theme==="light"?theme:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+    } catch (_) {}
+  </script>
+  <script src="./unattendbuilder-i18n.js" defer></script>
+  <script src="../../ds.js" defer></script>
+  <script src="../../desktop.js" defer></script>
+  <script src="./unattendbuilder.js" defer></script>
+</head>
+<body>
+  <a class="ds-skip-link" href="#main-content" data-i18n="skip">Skip to main content</a>
+  <header class="ds-header">
+    <a class="ds-brand" href="#main-content"><img src="./icon.svg" width="36" height="36" alt=""><span>UnattendBuilder</span></a>
+    <nav class="ds-mini-graph" id="ds-mini-graph" aria-label="Navigate the four sites">
+      <a class="ds-mini-node" href="https://esam-haraz.github.io/hub/">Services Hub</a>
+      <a class="ds-mini-node" href="../../../" aria-current="page">Desktop Tools</a>
+      <a class="ds-mini-node" href="https://esam-haraz.github.io/Data-Analysis/">Data Analysis</a>
+      <a class="ds-mini-node" href="https://esam-haraz.github.io/portfolio/">Portfolio</a>
+    </nav>
+    <div class="ds-header-controls">
+      <button type="button" id="ds-theme-toggle" class="ds-icon-btn" aria-label="Switch theme" aria-pressed="false"><span data-theme-label>Dark</span></button>
+      <button type="button" id="ds-lang-toggle" class="ds-icon-btn" aria-label="التبديل إلى العربية">عربي</button>
+    </div>
+  </header>
+  <div class="ds-top-progress" aria-hidden="true"><div class="ds-top-progress-fill"></div></div>
+  <main id="main-content" class="dt-container">
+    <a href="../../../" class="dt-button dt-back" data-i18n="back">← All desktop tools</a>
+    <section class="ub-hero" aria-labelledby="hero-title">
+      <h1 id="hero-title">UnattendBuilder</h1>
+      <p class="dt-intro" data-i18n="lead">Configure Windows before you install it. Create and validate autounattend.xml through 16 explained sections, then export your file or apply it to a Ventoy USB.</p>
+      <div class="dt-actions">
+        <a class="dt-button dt-button--primary" href="https://github.com/Esam-Haraz/UnattendBuilder/releases/latest/download/UnattendBuilder.exe" data-i18n="download">Download UnattendBuilder.exe ↓</a>
+        <a class="dt-button" href="https://github.com/Esam-Haraz/UnattendBuilder" data-i18n="github">Read the project on GitHub ↗</a>
+      </div>
+      <div class="dt-capabilities"><span>Windows 10 / 11</span><span data-i18n="portable">Standalone .EXE</span><span>EN / AR · RTL</span></div>
+    </section>
+
+    <section aria-labelledby="demo-heading">
+      <div class="dt-section-head">
+        <h2 class="dt-neon-title" id="demo-heading" data-i18n="demoTitle">Try the configuration workflow.</h2>
+        <p data-i18n="demoLead">An interactive browser demo inspired by the desktop application. Explore the sections, change options, and preview an illustrative XML excerpt.</p>
+      </div>
+      <noscript><div class="dt-notice">Enable JavaScript to try the interactive demo. Documentation, screenshots, and download links remain available below.</div></noscript>
+      <div class="ub-window" id="ub-demo" hidden>
+        <div class="ub-titlebar">
+          <div class="ub-app-title"><span class="ub-app-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h8l4 4v14H6zM13 3v5h5M10 12l-2 3 2 3m4-6 2 3-2 3"/></svg></span><bdi>UnattendBuilder</bdi></div>
+          <span class="ub-demo-label" data-i18n="demoBadge">Interactive demo · no system changes</span>
+        </div>
+        <div class="ub-toolbar">
+          <div class="ub-target"><label for="ub-os" data-i18n="targetOs">Target Windows</label><select id="ub-os"><option value="11">Windows 11</option><option value="10">Windows 10</option></select></div>
+          <button class="dt-button" type="button" id="ub-ventoy" data-i18n="ventoyButton">Ventoy USB guide</button>
+        </div>
+        <div class="ub-body">
+          <aside class="ub-sidebar" aria-label="Configuration sections" data-i18n-aria="sectionsLabel">
+            <label class="ds-sr-only" for="ub-search" data-i18n="search">Find a section</label>
+            <input id="ub-search" type="search" autocomplete="off" placeholder="Find a section">
+            <div class="ub-tabs" id="ub-tabs" role="tablist" aria-orientation="vertical" aria-label="Configuration sections"></div>
+            <p class="ub-empty" id="ub-empty" role="status" hidden data-i18n="empty">No sections found. Try another search.</p>
+          </aside>
+          <div class="ub-content">
+            <div class="ub-panel" id="ub-panel" role="tabpanel" tabindex="0"></div>
+            <div id="ub-status" class="ub-status" role="status" aria-live="polite"></div>
+            <div class="ub-section-nav"><button class="dt-button" id="ub-prev" type="button" data-i18n="previous">Previous section</button><output id="ub-section-count"></output><button class="dt-button" id="ub-next" type="button" data-i18n="next">Next section</button></div>
+          </div>
+        </div>
+        <div class="ub-footer">
+          <p data-i18n="demoSafety">Changes stay in this tab. No USB detection, disk operations, passwords, or installation files are handled by this demo.</p>
+          <div class="dt-actions"><button type="button" id="ub-reset" class="dt-button" data-i18n="reset">Reset demo</button><button type="button" id="ub-preview" class="dt-button dt-button--primary" data-i18n="preview">Preview XML example</button></div>
+        </div>
+      </div>
+      <p class="ub-footnote" data-i18n="demoNote">This is a selected-options demonstration, not a browser port of the XML engine. Use the desktop application to validate and export a complete installation answer file.</p>
+      <div class="dt-notice"><strong data-i18n="diskTitle">Your disk choices stay manual.</strong><span data-i18n="diskBody">Disk selection and partitioning remain interactive in Windows Setup. UnattendBuilder does not automatically wipe or partition drives.</span></div>
+    </section>
+
+    <section class="dt-section" aria-labelledby="workflow-heading">
+      <div class="dt-section-head"><h2 class="dt-neon-title" id="workflow-heading" data-i18n="workflowTitle">Configure. Check. Export.</h2><p data-i18n="workflowLead">Save reusable profiles beside the executable and regenerate your answer file whenever your preferences change.</p></div>
+      <div class="dt-detail-hero">
+        <div class="ub-fields">
+          <article><h3 data-i18n="flow1Title">01 · Choose your setup</h3><p data-i18n="flow1Body">Choose Windows 10 or 11 and work through 16 sections, with explanations and contextual warnings for security-sensitive settings.</p></article>
+          <article><h3 data-i18n="flow2Title">02 · Preview and validate</h3><p data-i18n="flow2Body">Inspect the UTF-8 XML before exporting. The application checks computer names, local usernames, and product keys.</p></article>
+          <article><h3 data-i18n="flow3Title">03 · Export or apply to Ventoy</h3><p data-i18n="flow3Body">Export autounattend.xml, or select a detected Ventoy drive and Windows ISO to copy the file and merge the auto-install configuration.</p></article>
+        </div>
+        <figure class="dt-detail-shot" data-tilt><img src="../../work/unattendbuilder.webp" width="1024" height="687" alt="The actual UnattendBuilder Windows application" data-i18n-alt="imageAlt" loading="lazy" decoding="async"><figcaption data-i18n="imageCaption">The actual desktop application. The interactive demo above is an adaptation for this website.</figcaption></figure>
+      </div>
+    </section>
+    <section class="dt-section" aria-labelledby="config-heading">
+      <div class="dt-section-head"><h2 class="dt-neon-title" id="config-heading" data-i18n="configTitle">16 sections. Explained options.</h2><p data-i18n="configLead">Explore selected controls above. The desktop application contains the full configuration and export engine.</p></div>
+      <ol class="ub-section-list" id="ub-section-list">
+        <li><div><h3>Region &amp; language</h3><p>Windows and Setup languages, region, and ordered keyboard layouts.</p></div></li>
+        <li><div><h3>Disk &amp; partition</h3><p>Disk selection and partitioning remain manual during Windows Setup.</p></div></li>
+        <li><div><h3>Windows 11 hardware checks</h3><p>Optional TPM, Secure Boot, RAM, CPU, and storage bypasses; disabled for Windows 10.</p></div></li>
+        <li><div><h3>Windows Defender</h3><p>Optional disabling, off by default, with a security warning.</p></div></li>
+        <li><div><h3>Windows edition</h3><p>Firmware key, edition selection, or custom key. Edition selection does not activate Windows.</p></div></li>
+        <li><div><h3>Computer name</h3><p>Default, random, or validated custom NetBIOS computer names.</p></div></li>
+        <li><div><h3>Time zone</h3><p>Standard Windows time zones applied during setup.</p></div></li>
+        <li><div><h3>User accounts</h3><p>Offline local accounts, groups, and optional Auto-Logon with a boot count.</p></div></li>
+        <li><div><h3>File Explorer</h3><p>Hidden files, extensions, opening location, and Windows 11 End task.</p></div></li>
+        <li><div><h3>Start &amp; taskbar</h3><p>Search style, Widgets, Task View, alignment, and Bing search.</p></div></li>
+        <li><div><h3>System tweaks</h3><p>Updates, UAC, SmartScreen, startup, restore, encryption, Edge, and mouse settings.</p></div></li>
+        <li><div><h3>Visual effects</h3><p>Default, appearance, performance, or individual control over 17 effects.</p></div></li>
+        <li><div><h3>Desktop icons</h3><p>This PC, user files, Network, Recycle Bin, and Control Panel.</p></div></li>
+        <li><div><h3>Privacy &amp; OOBE</h3><p>Pre-answer privacy screens with defaults, reduced tracking, or custom settings.</p></div></li>
+        <li><div><h3>Sticky Keys</h3><p>Keep defaults, disable the five-Shift popup, or use custom flags.</p></div></li>
+        <li><div><h3>Remove bloatware</h3><p>59 apps and optional features, searchable and filtered by target Windows version.</p></div></li>
+      </ol>
+      <div class="dt-notice"><strong data-i18n="securityTitle">Review security-sensitive changes.</strong><span data-i18n="securityBody">Disabling Defender, UAC, SmartScreen, or updates can reduce protection. These are optional choices, not recommendations.</span></div>
+    </section>
+    <section class="dt-section" id="ventoy-section" aria-labelledby="ventoy-heading">
+      <div class="dt-section-head"><h2 class="dt-neon-title" id="ventoy-heading" data-i18n="ventoyTitle">Ventoy, without hand-editing JSON.</h2><p data-i18n="ventoyLead">Use the built-in USB workflow or the included VentoyPlugson guide.</p></div>
+      <div class="dt-steps">
+        <article><span>01</span><h3 data-i18n="ventoy1Title">Select the USB and ISO</h3><p data-i18n="ventoy1Body">The desktop application detects Ventoy drives and scans Windows ISO files so you can choose your installation image.</p></article>
+        <article><span>02</span><h3 data-i18n="ventoy2Title">Copy, back up, and merge</h3><p data-i18n="ventoy2Body">Copies /ventoy/autounattend.xml, backs up existing ventoy.json to ventoy.json.bak, and merges auto_install while preserving other plugins.</p></article>
+        <article><span>03</span><h3 data-i18n="ventoy3Title">Keep the manual option</h3><p data-i18n="ventoy3Body">Use the included VentoyPlugson guide or copy the generated ventoy.json snippet to configure it yourself.</p></article>
+      </div>
+    </section>
+    <section class="dt-section" aria-labelledby="faq-heading">
+      <div class="dt-section-head"><h2 class="dt-neon-title" id="faq-heading" data-i18n="faqTitle">Before you download.</h2></div>
+      <div class="dt-faq">
+        <details><summary data-i18n="faq1q">Do I need Python or additional dependencies?</summary><p data-i18n="faq1a">No. The published Windows executable is standalone, with no additional dependencies.</p></details>
+        <details><summary data-i18n="faq2q">Does it format a drive automatically?</summary><p data-i18n="faq2a">No. Selecting disks and creating or deleting partitions remain manual steps in Windows Setup.</p></details>
+        <details><summary data-i18n="faq3q">Can I reuse my settings?</summary><p data-i18n="faq3a">Yes. The desktop application saves UnattendBuilder Profile.json beside the executable, and remembers its language and theme.</p></details>
+        <details><summary data-i18n="faq4q">How are in-app updates checked?</summary><p data-i18n="faq4a">The application checks GitHub on startup and from About. It downloads the published EXE and SHA-256 file, checks the checksum, and replaces and relaunches only after confirmation.</p></details>
+        <details><summary data-i18n="faq5q">Does an edition key activate Windows?</summary><p data-i18n="faq5a">No. Microsoft's generic installation keys select an edition; they do not activate Windows or provide a license.</p></details>
+        <details><summary data-i18n="faq6q">Can this website export my installation file?</summary><p data-i18n="faq6a">No. The demo provides an illustrative preview only. Download the application for complete XML generation, profile persistence, validation, and USB integration.</p></details>
+      </div>
+      <div class="dt-contact-panel"><div><h2 data-i18n="readyTitle">Prepare your next Windows setup.</h2><p data-i18n="readyBody">Read the documentation, review your options, and generate a file in the desktop application.</p></div><a class="dt-button dt-button--primary" href="https://github.com/Esam-Haraz/UnattendBuilder/releases/latest/download/UnattendBuilder.exe" data-i18n="download">Download UnattendBuilder.exe ↓</a></div>
+    </section>
+  </main>
+  <footer class="dt-footer dt-container"><div><strong>UnattendBuilder</strong><p data-i18n="footer">A Windows utility by Esam Haraz.</p></div><div class="dt-actions"><a class="dt-button" href="../../../" data-i18n="allTools">All desktop tools ↗</a><a class="dt-button" href="https://github.com/Esam-Haraz/UnattendBuilder" data-i18n="docs">Documentation ↗</a><a class="dt-button" href="https://esam-haraz.github.io/hub/#contact" data-i18n="contact">Contact ↗</a></div><small>© 2026 Esam Haraz.</small></footer>
+  <dialog class="ub-dialog" id="ub-dialog" aria-labelledby="ub-dialog-title" aria-describedby="ub-dialog-note">
+    <h2 id="ub-dialog-title"></h2><p id="ub-dialog-note"></p><div id="ub-dialog-body"></div>
+    <div class="dt-actions"><button class="dt-button" type="button" id="ub-copy" data-i18n="copy">Copy example</button><button class="dt-button dt-button--primary" type="button" id="ub-close" data-i18n="close">Close</button><span id="ub-copy-status" class="ub-status" role="status"></span></div>
+  </dialog>
+</body>
+</html>

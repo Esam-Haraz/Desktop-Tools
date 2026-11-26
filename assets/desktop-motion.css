@@ -1,0 +1,39 @@
+/* Clearly visible but gentle SVG wave motion; no WebGL, canvas, or video. */
+.dt-bg svg { animation-duration:18s; }
+.dt-bg .dt-contour {
+  transform-box:fill-box;
+  transform-origin:center;
+  animation:dt-wave-forward 8s ease-in-out infinite alternate;
+}
+.dt-bg .dt-contour-alt {
+  animation-name:dt-wave-return;
+  animation-duration:12s;
+}
+@keyframes dt-wave-forward {
+  from { transform:translate3d(-5%,3.5%,0) rotate(-1.8deg); }
+  to   { transform:translate3d(5%,-3.5%,0) rotate(1.8deg); }
+}
+@keyframes dt-wave-return {
+  from { transform:translate3d(4%,-3%,0) rotate(1.5deg); }
+  to   { transform:translate3d(-4%,3%,0) rotate(-1.5deg); }
+}
+
+/* Keep touch motion relaxed, but not frozen or imperceptibly slow. */
+@media (hover:none),(pointer:coarse) {
+  .dt-bg svg { animation-duration:22s; }
+  .dt-bg .dt-contour { animation-duration:16s; }
+  .dt-bg .dt-contour-alt { animation-duration:20s; }
+}
+
+/* ds.js updates --scroll-progress; its spring-smoothed copy drives the bar. */
+html[data-site] :is(.ds-top-progress-fill,.ds-mobile-progress-fill) {
+  transform:scaleX(var(--scroll-progress-smooth,var(--scroll-progress,0)));
+  transition:none;
+  will-change:transform;
+}
+
+.dt-tab-hidden .dt-bg .dt-contour { animation-play-state:paused; }
+@media (prefers-reduced-motion:reduce) {
+  .dt-bg svg,.dt-bg .dt-contour { animation:none !important; }
+  html[data-site] :is(.ds-top-progress-fill,.ds-mobile-progress-fill) { transition:none; }
+}

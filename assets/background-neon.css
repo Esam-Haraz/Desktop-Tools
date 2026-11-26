@@ -1,0 +1,27 @@
+/* Twenty-percent heavier vector lines with a restrained travelling light. */
+.dt-bg .dt-contour path {
+  stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;
+  shape-rendering:geometricPrecision;
+}
+.dt-bg .dt-contour>path:first-child,.dt-bg .dt-contour>.dt-contour-glow {
+  stroke-dasharray:180 1800;animation:dt-neon-travel 14s linear infinite;
+}
+.dt-bg .dt-contour>path:first-child {
+  filter:drop-shadow(0 0 2px color-mix(in srgb,var(--ribbon-one) 25%,transparent));
+}
+.dt-bg .dt-contour>.dt-contour-glow {
+  stroke-width:8;opacity:.1;filter:blur(5px);
+}
+.dt-bg .dt-contour-alt>path:first-child,.dt-bg .dt-contour-alt>.dt-contour-glow {
+  animation-duration:18s;animation-delay:-8s;
+}
+@keyframes dt-neon-travel {from{stroke-dashoffset:0}to{stroke-dashoffset:-1980}}
+@media (hover:none),(pointer:coarse) {
+  .dt-bg .dt-contour>path:first-child,.dt-bg .dt-contour>.dt-contour-glow {animation-duration:22s}
+}
+.dt-tab-hidden .dt-bg path {animation-play-state:paused!important}
+html.dt-static .dt-bg path {animation:none;stroke-dasharray:none;filter:none}
+@media (prefers-reduced-motion:reduce) {
+  .dt-bg .dt-contour path {animation:none!important;stroke-dasharray:none;filter:none}
+  .dt-bg .dt-contour>.dt-contour-glow {display:none}
+}
