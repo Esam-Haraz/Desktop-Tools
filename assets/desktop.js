@@ -74,6 +74,7 @@
     }
 
     // Smooth the visible scroll indicator independently of ds.js's raw ratio.
+    const progressBar = document.querySelector(".ds-top-progress-fill,.ds-mobile-progress-fill");
     let progressFrame = 0;
     let targetProgress = 0;
     let shownProgress = 0;
@@ -86,16 +87,23 @@
       const blend = 1 - Math.exp(-elapsed / 100);
       shownProgress += (targetProgress - shownProgress) * blend;
       if (Math.abs(targetProgress - shownProgress) < .001) shownProgress = targetProgress;
-      root.style.setProperty("--scroll-progress-smooth", shownProgress.toFixed(4));
+      progressBar?.style.setProperty("--scroll-progress-smooth", shownProgress.toFixed(4));
       if (shownProgress !== targetProgress) progressFrame = requestAnimationFrame(animateProgress);
       else lastProgressTime = 0;
     }
     function readScrollProgress() {
+    // On touchscreens the core already updates the line once per frame.
+    if (!fine.matches || innerWidth <= 800) {
+      if (progressFrame) cancelAnimationFrame(progressFrame);
+      progressFrame = 0;
+      progressBar?.style.removeProperty("--scroll-progress-smooth");
+      return;
+    }
       const maxScroll = Math.max(root.scrollHeight - innerHeight, 0);
       targetProgress = maxScroll ? Math.max(0, Math.min(1, scrollY / maxScroll)) : 0;
       if (reduced.matches) {
         shownProgress = targetProgress;
-        root.style.setProperty("--scroll-progress-smooth", shownProgress.toFixed(4));
+        progressBar?.style.setProperty("--scroll-progress-smooth", shownProgress.toFixed(4));
         return;
       }
       if (!progressFrame && Math.abs(targetProgress - shownProgress) >= .001) {

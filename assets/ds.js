@@ -25,7 +25,7 @@
   };
 
   const CFG = Object.assign({}, DEFAULT_CONFIG, window.SITE_CONFIG || {});
-  const REDUCED_MOTION = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const REDUCED_MOTION = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce), (hover: none), (pointer: coarse)").matches;
 
   const STORAGE_LANG_KEY = "esam_ds_lang_v1";
   const STORAGE_THEME_KEY = "esam_ds_theme_v1";
@@ -47,10 +47,8 @@
 
     if (saved === "dark" || saved === "light") {
       currentTheme = saved;
-    } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
-      currentTheme = "dark";
     } else {
-      currentTheme = "light";
+      currentTheme = "dark";
     }
 
     applyTheme(currentTheme, false);
@@ -579,6 +577,10 @@
      6. SCROLL PROGRESS, HEADER GLASS STATE, PROJECT RAIL & PIPELINE CONNECTORS
      -------------------------------------------------------------------------- */
   function setupScrollTracking() {
+    // Keep frequently changing custom properties off the document root.
+    const bar = document.querySelector(".ds-top-progress-fill");
+    const rail = document.querySelector(".ds-rail");
+    const railFill = rail?.querySelector(".ds-rail-fill");
     const headerEl = document.querySelector(".ds-header");
     const railNodes = Array.from(document.querySelectorAll(".ds-rail-node[data-target]"));
     const railSections = railNodes
@@ -603,13 +605,15 @@
       const maxScroll = Math.max(docEl.scrollHeight - window.innerHeight, 1);
       const progress = Math.min(Math.max(scrollTop / maxScroll, 0), 1);
 
-      docEl.style.setProperty("--scroll-progress", progress.toFixed(4));
+      bar?.style.setProperty("--scroll-progress", progress.toFixed(4));
+      const showRail = rail && rail.offsetWidth > 0;
+      if (showRail) railFill?.style.setProperty("--scroll-progress", progress.toFixed(4));
 
       if (headerEl) {
         headerEl.classList.toggle("is-scrolled", scrollTop > 12);
       }
 
-      if (railSections.length > 0) {
+      if (showRail && railSections.length > 0) {
         const triggerY = window.innerHeight * 0.36;
         let activeIdx = 0;
 
@@ -630,6 +634,7 @@
         const path = svgEl.querySelector(".ds-connector-fill");
         if (!path) return;
         if (REDUCED_MOTION) {
+          if (svgEl.classList.contains("is-filled")) return;
           path.style.setProperty("--progress", "1");
           svgEl.classList.add("is-filled");
           return;

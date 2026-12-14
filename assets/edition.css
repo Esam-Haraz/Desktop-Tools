@@ -1,0 +1,133 @@
+
+html:root[data-site]{
+ --bg-paper:var(--paper);--ink:var(--text);--bg-surface:color-mix(in srgb,var(--paper) 97%,var(--text));
+ --bg-sunken:color-mix(in srgb,var(--paper) 93%,var(--text));--rule:color-mix(in srgb,var(--paper) 78%,var(--text));
+ --rule-strong:color-mix(in srgb,var(--paper) 43%,var(--text));--ink-muted:color-mix(in srgb,var(--paper) 26%,var(--text));
+ --site-accent:var(--tone);--ink-on-accent:var(--on);--accent-line:var(--deep);--cobalt:var(--deep);--accent-hub:var(--tone);--accent-deploy:var(--tone);--accent-data:var(--tone);
+ --panel:var(--bg-surface);--glass:var(--paper);--soft:var(--bg-sunken);--ecosystem-radius:8px;
+}
+html[data-site] body{background:var(--paper)!important;color:var(--text)}
+html[data-site] body :is(.hub-header,.ds-header){background:var(--paper);box-shadow:none;border-bottom:1px solid var(--rule);backdrop-filter:none}
+html[data-site] body #ds-mini-graph{background:none;border:0}
+html[data-site] body #ds-mini-graph .ds-mini-node[aria-current]{background:transparent;color:var(--deep);border-bottom:2px solid currentColor;border-radius:0}
+html[data-site] :is(.ds-icon-btn,.pf-icon,.pf-btn,.dt-button,.ds-btn){border-radius:var(--corner);box-shadow:none}
+html[data-site] :is(.hub-background,.data-ribbon-bg,.pf-ribbons,.dt-background,.dt-ambient,.dt-ribbons){display:none}
+html:not([lang=ar]) .ara,html[lang=ar] .eng,[hidden]{display:none!important}
+.front,.folio{width:min(90%,1200px);margin-inline:auto;color:var(--text);position:relative;isolation:isolate}
+.front *,.folio *{box-sizing:border-box}
+.front h1,.front h2,.folio h1{margin:0;font-size:clamp(40px,5.55vw,88px);line-height:1.04;letter-spacing:-.055em;color:inherit;text-wrap:balance}
+.front p,.bio p{font-size:clamp(16px,1.4vw,20px);max-width:48ch;line-height:1.6;color:var(--ink-muted);margin:24px 0 32px}
+.stamp,.mast,.front small{font:600 12px/1.6 Consolas,monospace;letter-spacing:.09em;text-transform:uppercase;color:var(--deep)}
+.links,.mast{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.mast{justify-content:space-between;gap:8px}
+.links a,.front button,.route a{font-family:inherit;font-size:16px;line-height:1.4;color:var(--text);text-decoration:none;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .2s,opacity .2s;font-weight:600}
+.links .go{background:var(--tone);color:var(--on);padding:12px 20px;border-radius:var(--corner)}
+.links a:hover,.route a:hover,.front button:hover{transform:translateY(-2px);text-decoration:underline}
+html :focus-visible{outline:3px solid var(--deep);outline-offset:4px}
+.front :is(button,a):active{opacity:.7}
+.front button{cursor:pointer}
+html[lang=ar] :is(.front,.folio) *{letter-spacing:normal;font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;line-height:1.45}
+html[lang=ar] .front p{line-height:1.8}
+@media(max-width:900px){.front,.folio{width:92%}.links{gap:16px}.front p{margin:16px 0 24px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+:root{--paper:#080e1b;--text:#f3f7ff;--tone:#85bbff;--on:#080e1b;--deep:#85bbff;--corner:2px}
+:root[data-theme=light]{--paper:#f3f7ff;--text:#080e1b;--tone:#1454cd;--on:#fff;--deep:#1454cd}
+.shop{padding:48px 0;text-align:center}
+.shop h1{margin:16px 0 32px;font-size:clamp(40px,5vw,80px)}
+.shop em{color:var(--deep);font-style:normal}
+.picker{display:flex;justify-content:center;margin-bottom:40px}
+.picker button{padding:8px 20px;background:var(--paper);border:1px solid var(--rule-strong);font-size:16px}
+.picker button[aria-pressed=true]{background:var(--bg-sunken);border-color:var(--deep);color:var(--deep)}
+.show{display:grid;grid-template-columns:2fr 3fr;align-items:center;gap:48px;text-align:start;position:relative}
+.show:before{content:"";position:absolute;inset:-16px;z-index:-1;background:linear-gradient(var(--rule) 1px,transparent 1px),linear-gradient(90deg,var(--rule) 1px,transparent 1px);background-size:40px 40px;mask-image:radial-gradient(ellipse at 70% 50%,black,transparent 72%)}
+.show h2{font-size:clamp(32px,3.75vw,56px);margin:16px 0}
+.capture{display:block;box-shadow:0 16px 80px color-mix(in srgb,#1454cd 24%,transparent);outline:1px solid var(--rule);border-radius:8px;overflow:hidden;cursor:zoom-in}
+.capture img{display:block;width:100%;height:auto}
+.download-pair{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;max-width:100%}
+.download-pair bdi{font:600 12px Consolas;color:var(--deep)}
+.release{padding:64px 0}
+.release li{margin-block:16px;list-style:disc;text-align:start;color:var(--ink-muted)}
+.release ul{padding-inline-start:20px;margin-bottom:24px}
+html[data-site] :is(.dt-product,.dt-contact-panel,.dt-screenshot,.sim-chassis,.ub-demo){border-radius:var(--corner);background:var(--bg-surface);box-shadow:none}
+html[data-site] .dt-screenshot img{object-fit:contain}
+@media(max-width:900px){.show{grid-template-columns:1fr;gap:32px}.show p{max-width:60ch}.shop,.release{padding:32px 0}.picker{margin-bottom:32px}.picker button{font-size:14px;padding:8px;gap:4px}.show:before{inset:0}}
+
+html[data-site] .dt-bg{display:none}
+html[data-site] .hero-split>*{min-width:0}
+html[data-site] .manifest-sha-row>*{min-width:0;overflow-wrap:anywhere}
+html[data-site] .sim-chassis{max-width:100%;overflow:auto;background:var(--sim-bg)}
+html[data-site] .ds-brand .ds-brand-mark{background:transparent url(./work/autodeploy.png) center/contain no-repeat;border:0}
+html[data-site] .ds-brand-mark::before,html[data-site] .ds-brand-mark::after{display:none}
+html[data-site] .dt-version{color:var(--deep)}
+html[data-site] .dt-product h3{overflow-wrap:anywhere}
+@media(max-width:720px){
+ .manifest-cta-row,.manifest-specs-grid{display:flex!important;flex-wrap:wrap}
+ .sim-chassis>*{min-width:620px}
+ .hero-split{grid-template-columns:minmax(0,1fr)}
+ .front.release{width:100%}
+ .show h2{overflow-wrap:anywhere}
+}
+html[data-site=autodeploy] .sim-chassis{--sim-bg:#121e32;--sim-surface:#121e32;--sim-sunken:#080e1b;--sim-rule:#85bbff;--sim-ink:#f3f7ff;--sim-muted:#abc1ff}
+html[data-site] .dt-screenshot img,html[data-site] .dt-detail-shot img{height:auto;object-fit:contain}
+html[data-site] .dt-screenshot{aspect-ratio:auto}
+
+
+/* Touch devices use one progress bar and static control outlines. */
+@media (hover:none), (pointer:coarse) {
+  html[data-site] :is(header,.pf-page-index,.hub-mobile-drawer,.ds-header.is-scrolled) {
+    -webkit-backdrop-filter:none!important; backdrop-filter:none!important; background:var(--paper)!important;
+  }
+  html[data-site] :is(button,a,.pf-neon,.dt-neon-title,.data-neon,.hub-neon,.hub-section-title,.ds-section-title,.data-heading)::before,
+  html[data-site] :is(button,a,.pf-neon,.dt-neon-title,.data-neon,.hub-neon,.hub-section-title,.ds-section-title,.data-heading)::after {
+    animation:none!important; filter:none!important; transition:none!important;
+  }
+  html[data-site] :is(.ds-btn,.ds-icon-btn,.dt-button,.pf-btn,.pf-icon,.pf-neon,.dt-neon-title,.data-neon,.pf-filter,.pf-round,.hub-mobile-menu-btn)::before {background:none!important}
+  html[data-site] :is(.ds-top-progress-fill,.ds-mobile-progress-fill,.pf-progress span) {
+    box-shadow:none; background:var(--deep); transition:none; transform-origin:left;
+  }
+  html[data-site][dir=rtl] :is(.ds-top-progress-fill,.ds-mobile-progress-fill,.pf-progress span){transform-origin:right}
+  html[data-site] .ds-ring-orbit {animation:none!important}
+  html[data-site] .capture {box-shadow:none}
+  html[data-site] .pf-page-index {box-shadow:none}
+  html[data-site] :is(button,a){touch-action:manipulation}
+}
+/* Scale the bar without also animating its layout width. */
+html[data-site=autodeploy] .ds-mobile-progress-fill{animation:none;width:100%}
+
+/* Keep the rotating light and its resting outline on the same hue. */
+html:root[data-site][data-theme],html:root[data-site]{
+  --ribbon-one:var(--deep);
+  --ribbon-two:color-mix(in srgb,var(--deep) 56%,var(--paper));
+  --neon-color:var(--deep);
+  --accent-hub-hover:color-mix(in srgb,var(--tone) 88%,var(--on));
+  --rim-glow:color-mix(in srgb,var(--deep) 15%,transparent);
+  --rim-inner:color-mix(in srgb,var(--deep) 8%,transparent);
+}
+html:root[data-site] body .dt-brand-mark{
+  background:var(--tone);color:var(--on);border:0;border-radius:22%;box-shadow:none;
+  width:40px;height:40px;inline-size:40px;block-size:40px;display:grid;place-items:center;
+}
+html:root[data-site] body .dt-brand-mark::before,html:root[data-site] body .dt-brand-mark::after{content:none}
+html:root[data-site] body .dt-brand-mark svg{display:block;width:100%;height:100%}
+html:root[data-site] :is(.ds-btn,.ds-icon-btn,.hub-mobile-menu-btn,.hub-scope-chips button,.hub-case-link,.hub-circle-btn,.dt-button,.ds-chip-btn,.ds-tab-btn,.data-footer-links a,.ds-footer-links a,.ds-project-nav a,.data-back,.pf-btn,.pf-icon,.pf-summary-link,.pf-filter,.pf-round,.dt-neon-title,.data-heading,.picker button){
+  border-color:var(--ribbon-one);
+  box-shadow:0 0 10px var(--rim-glow), inset 0 0 8px var(--rim-inner);
+}
+html:root[data-site] :is(.dt-button--primary,.ds-btn-primary,.pf-btn-primary,.hub-scope-chips button[aria-pressed=true]){
+  background:var(--tone);border-color:var(--tone);color:var(--on)
+}
+html:root[data-site] :is(.dt-button--primary.dt-sweep,.ds-btn-primary.dt-sweep,.ds-btn-primary.data-sweep)::after{background:color-mix(in srgb,var(--tone) 88%,var(--on))}
+html:root[data-site] :is(.ds-top-progress-fill,.ds-mobile-progress-fill){background:var(--deep);box-shadow:0 0 8px var(--rim-glow)}
+html:root[data-site] :is(.hub-input,.hub-textarea):focus{border-color:var(--deep);box-shadow:0 0 0 3px var(--rim-glow)}
+html:root[data-site] :is(a,button):focus-visible{outline:2px solid var(--deep);outline-offset:4px}
+@media (hover:none),(pointer:coarse){
+ html:root[data-site] :is(a,button):not(:focus-visible){box-shadow:none}
+}
+
+.download-pair bdi{white-space:nowrap;letter-spacing:0}
+html:root[data-site] .picker button[aria-pressed=false]{border-color:var(--rule-strong);box-shadow:none}
+html:root[data-site] .picker button[aria-pressed=true]{background:color-mix(in srgb,var(--deep) 12%,var(--paper))}
+html:root[data-site] .dt-button{overflow-wrap:anywhere}
+
+html:root[data-site] .ds-header.is-scrolled{background:var(--paper);border-color:var(--rule);box-shadow:none;backdrop-filter:none}
