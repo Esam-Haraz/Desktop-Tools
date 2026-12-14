@@ -53,7 +53,7 @@ document.documentElement.classList.add("js-enabled");
     let toastTimer = null;
 
     function prefersReducedMotion() {
-      return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce), (hover: none), (pointer: coarse)").matches;
     }
 
     /* Theme Management (Unified labels: Dark / Light & داكن / فاتح) */
@@ -65,10 +65,8 @@ document.documentElement.classList.add("js-enabled");
 
       if (saved === "dark" || saved === "light") {
         setTheme(saved, false);
-      } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
-        setTheme("dark", false);
       } else {
-        setTheme("light", false);
+        setTheme("dark", false);
       }
     }
 
@@ -284,10 +282,15 @@ document.documentElement.classList.add("js-enabled");
 
     /* Scroll Pipeline Rail Tracker */
     function initScrollRail(sectionIds) {
+      const bar = document.querySelector(".ds-mobile-progress-fill");
+      const rail = document.querySelector(".ds-rail");
+      const fill = rail?.querySelector(".ds-rail-fill");
       const updateRail = () => {
         const max = document.documentElement.scrollHeight - window.innerHeight;
         const pct = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
-        document.documentElement.style.setProperty("--scroll-progress", pct.toFixed(3));
+        bar?.style.setProperty("--scroll-progress", pct.toFixed(3));
+        if (!rail?.offsetWidth) return;
+        fill?.style.setProperty("--scroll-progress", pct.toFixed(3));
 
         const nodes = document.querySelectorAll(".ds-rail-node");
         sectionIds.forEach((id, idx) => {
@@ -465,7 +468,7 @@ document.documentElement.classList.add("js-enabled");
       );
     } else {
       DS.showToast(
-        `<strong>Additional Steps</strong><br><span style="font-size:0.78rem;">Supports Copy &amp; Replace, Move &amp; Replace, Run &amp; Wait, and OS Snapshot.</span>`
+        `<strong>Additional Steps</strong><br><span style="font-size:0.78rem;">Supports Copy and replace, Open program after setup, and OS Snapshot.</span>`
       );
     }
   }
@@ -636,30 +639,23 @@ document.documentElement.classList.add("js-enabled");
     if (!shaEl) return;
 
     try {
-      const resp = await fetch(cfg.githubApiLatestUrl);
-      if (!resp.ok) throw new Error("API status " + resp.status);
-      const data = await resp.json();
-
+      const data = await window.ehReleases?.get("AutoDeploy");
+      if (!data) throw new Error("No verified release");
+      currentSha256 = "Verify on GitHub Releases";
       if (data.tag_name) {
         const ver = data.tag_name.startsWith("v") ? data.tag_name : `v${data.tag_name}`;
-        const badge = document.getElementById("nav-ver-badge");
-        const verEl = document.getElementById("meta-version");
-        if (badge) badge.textContent = ver;
-        if (verEl) verEl.textContent = ver;
-        document.querySelectorAll(".ds-release-tag").forEach((el) => {
-          el.textContent = ver;
-        });
+        document.getElementById("meta-version").textContent = ver;
       }
 
       if (Array.isArray(data.assets) && data.assets.length > 0) {
-        const exeAsset = data.assets.find((a) => a.name && a.name.toLowerCase().endsWith(".exe")) || data.assets[0];
+        const exeAsset = data.assets.find(a=>a.name==="AutoDeploy.exe");
         if (exeAsset) {
           if (exeAsset.size) {
             const mb = (exeAsset.size / (1024 * 1024)).toFixed(1);
             const sizeEl = document.getElementById("meta-size");
             if (sizeEl) sizeEl.textContent = `${mb} MB`;
           }
-          if (exeAsset.browser_download_url) {
+          if (exeAsset.browser_download_url?.startsWith("https://github.com/Esam-Haraz/AutoDeploy/releases/download/")) {
             const dlEl = document.getElementById("cta-download");
             if (dlEl) dlEl.href = exeAsset.browser_download_url;
           }
@@ -769,7 +765,7 @@ document.documentElement.classList.add("js-enabled");
 
     ctx.fillStyle = "#0D1F1A";
     ctx.font = "600 18px 'DM Mono', monospace";
-    ctx.fillText("[PIPELINE // AUTODEPLOY v1.2.0 — WINDOWS 10 / 11 DEPLOYMENT UTILITY]", 84, 84);
+    ctx.fillText("[PIPELINE // AUTODEPLOY — WINDOWS 10 / 11 DEPLOYMENT UTILITY]", 84, 84);
 
     const titleText = "AutoDeploy";
     ctx.font = "800 64px 'Bricolage Grotesque', sans-serif";
@@ -864,6 +860,7 @@ document.documentElement.classList.add("js-enabled");
     initContactRoutes();
     renderSimStage(false);
     setTimeout(runHeroOrchestrationOnce, 180);
+    window.addEventListener("eh-release",fetchLatestGitHubRelease);
     fetchLatestGitHubRelease();
   }
 

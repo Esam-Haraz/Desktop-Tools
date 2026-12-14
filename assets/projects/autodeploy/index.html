@@ -39,16 +39,16 @@
   <meta property="og:title" content="AutoDeploy — One-Click Windows Post-Format Automation">
   <meta property="og:description" content="Automate silent &amp; custom installations, post-install file/script chaining, portable OS config snapshots, and desktop shortcut sync in one click.">
   <meta property="og:url" content="https://esam-haraz.github.io/Desktop-Tools/assets/projects/autodeploy/">
-  <meta property="og:image" content="https://esam-haraz.github.io/Desktop-Tools/assets/projects/autodeploy/og-cover.png?v=2">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
+  <meta property="og:image" content="https://esam-haraz.github.io/Desktop-Tools/assets/work/autodeploy.jpg">
+  <meta property="og:image:width" content="1162">
+  <meta property="og:image:height" content="812">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="AutoDeploy — One-Click Windows Post-Format Automation">
   <meta name="twitter:description" content="Automate silent &amp; custom installations, post-install file/script chaining, portable OS config snapshots, and desktop shortcut sync in one click.">
-  <meta name="twitter:image" content="https://esam-haraz.github.io/Desktop-Tools/assets/projects/autodeploy/og-cover.png?v=2">
+  <meta name="twitter:image" content="https://esam-haraz.github.io/Desktop-Tools/assets/work/autodeploy.jpg">
 
   <!-- Custom Technical Pipeline SVG Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='12' fill='%230D1F1A' stroke='%2335E08C' stroke-width='4'/%3E%3Crect x='16' y='42' width='32' height='7' rx='3.5' fill='%2335E08C'/%3E%3Cpath d='M28 14 H36 V27 H43 L32 38 L21 27 H28 Z' fill='%23F3F6F4'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/png" href="../../work/autodeploy.png">
 
   <!-- Google Fonts (Subset Latin + Arabic, font-display: swap) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -58,6 +58,9 @@
   <!-- Shared Design System v1.1 + AutoDeploy Engine -->
   <link rel="stylesheet" href="./ds.css">
   <script src="./ds.js" defer></script>
+<link rel="stylesheet" href="../../edition.css">
+<script defer src="../../edition.js"></script>
+<script defer src="../../releases.js"></script>
 </head>
 <body>
 
@@ -80,7 +83,7 @@
     <a href="#hero-section" class="ds-brand">
       <span class="ds-brand-mark" aria-hidden="true"></span>
       <span>AutoDeploy</span>
-      <span class="ds-brand-ver" id="nav-ver-badge">v1.2.0</span>
+      <span class="ds-brand-ver" id="nav-ver-badge" data-release="AutoDeploy">v1.2</span>
     </a>
 
     <!-- Desktop & Tablet (>= 480px) Mini Node-Graph Navigation -->
@@ -158,7 +161,8 @@
     <!-- ========================================================================
          STATION 00: HERO SECTION, DOWNLOAD MANIFEST & LIVE SIMULATOR
          ======================================================================== -->
-    <section class="ds-section" id="hero-section" style="padding-block-start: var(--space-3);">
+    <section class="front show release" id="changelog-section"><div><div class="stamp">AutoDeploy / <bdi data-release="AutoDeploy" dir="ltr">v1.2</bdi></div><h2><span class="eng">What’s new in 1.2</span><span class="ara" lang="ar">الجديد في إصدار 1.2</span></h2>
+ <ul><li><span class="eng">Drag installers into order or use the row menu. Press Ctrl+O to add files. Switch to Arabic from the sidebar.</span><span class="ara" lang="ar">رتّب البرامج بالسحب أو من قائمة الصف، وأضف ملفات باستخدام ⁦Ctrl+O⁩. اختر العربية من القائمة الجانبية.</span></li><li><span class="eng">Saved move steps now copy and replace matching files. Originals stay in place. You can also open a program and wait for it to close.</span><span class="ara" lang="ar">خطوات النقل المحفوظة تنسخ الملفات الآن وتستبدل المطابق منها مع الاحتفاظ بالأصل. ويمكن فتح برنامج وانتظار إغلاقه.</span></li><li><span class="eng">Silent setup waits 15 minutes per installer by default. Set 0 for no limit. Startup audit is off by default.</span><span class="ara" lang="ar">المهلة الافتراضية 15 دقيقة لكل برنامج في التثبيت الصامت. اختر 0 للانتظار بلا حد. رصد بدء التشغيل معطّل افتراضيًا.</span></li></ul><div class="links"><span class="download-pair"><a class="go" href="https://github.com/Esam-Haraz/AutoDeploy/releases/latest/download/AutoDeploy.exe"><span class="eng">Download</span><span class="ara" lang="ar">تحميل</span> ↓</a><bdi data-release="AutoDeploy" dir="ltr">v1.2</bdi></span><a href="#hero-section"><span class="eng">Try the demo</span><span class="ara" lang="ar">جرّب المحاكاة</span> ↓</a></div></div><a class="capture" href="../../work/autodeploy.jpg" target="_blank" rel="noopener"><img src="../../work/autodeploy.jpg" alt="AutoDeploy v1.2" width="1162" height="812"></a></section><section class="ds-section" id="hero-section" style="padding-block-start: var(--space-3);">
       <!-- Orchestrated Entry SVG Connector -->
       <svg class="hero-connector-svg" viewBox="0 0 1000 38" preserveAspectRatio="none" aria-hidden="true">
         <path class="hero-connect-track" d="M 450 0 L 450 18 L 750 18 L 750 38" />
@@ -173,23 +177,20 @@
             <span data-i18n="heroTag">ZERO-DEPENDENCY WINDOWS 10 / 11 UTILITY</span>
           </div>
 
-          <h1 class="hero-title" data-i18n="heroHeadline">
-            Automate Your Entire Post-Format Setup in <span class="ds-accent-box">One Click.</span>
+          <h1 class="hero-title" data-i18n="heroHeadline">AutoDeploy simulator
           </h1>
 
-          <p class="ds-section-desc" data-i18n="heroSummary">
-            Stop wasting hours clicking "Next" after every Windows format. AutoDeploy combines a universal binary silent-switch detector, multi-destination file/config restoration, AppData OS snapshots, and winget auto-updates inside a standalone executable.
-          </p>
+          <p class="ds-section-desc" data-i18n="heroSummary">Explore a sample installation queue. This browser demo does not install software.</p>
 
           <!-- Compact Download Manifest Panel -->
           <div class="download-manifest" aria-label="Download and Verification Panel">
             <div class="manifest-cta-row">
-              <a href="https://github.com/Esam-Haraz/AutoDeploy/releases/latest/download/AutoDeploy.exe" class="ds-btn ds-btn-primary" id="cta-download">
+              <span class="download-pair"><a href="https://github.com/Esam-Haraz/AutoDeploy/releases/latest/download/AutoDeploy.exe" class="ds-btn ds-btn-primary" id="cta-download">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
                   <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/>
                 </svg>
                 <span data-i18n="ctaDownload">Download AutoDeploy.exe</span>
-              </a>
+              </a><bdi data-release="AutoDeploy" dir="ltr">v1.2</bdi></span>
 
               <a href="https://github.com/Esam-Haraz/AutoDeploy" target="_blank" rel="noopener noreferrer" class="ds-btn ds-btn-secondary" id="cta-github">
                 <span data-i18n="ctaGithub">View on GitHub ↗</span>
@@ -197,8 +198,8 @@
             </div>
 
             <div class="manifest-specs-grid">
-              <div><strong data-i18n="lblVersion">VERSION:</strong> <span id="meta-version">v1.2.0</span></div>
-              <div><strong data-i18n="lblSize">SIZE:</strong> <span id="meta-size">~34.7 MB</span></div>
+              <div><strong data-i18n="lblVersion">VERSION:</strong> <span id="meta-version" data-release="AutoDeploy">v1.2</span></div>
+              <div><strong data-i18n="lblSize">SIZE:</strong> <span id="meta-size">—</span></div>
               <div><strong data-i18n="lblMode">PORTABILITY:</strong> <span data-i18n="valPortable">USB &amp; External Drive Ready</span></div>
             </div>
 
@@ -451,7 +452,7 @@
           <span class="ds-station-num">02</span>
           <span data-i18n="stepsTag">POST-INSTALL AUTOMATION ENGINE</span>
         </div>
-        <h2 class="ds-section-title" data-i18n="stepsTitle">Additional Steps — 4 Post-Install Pipeline Modes</h2>
+        <h2 class="ds-section-title" data-i18n="stepsTitle">Post-install actions and saved queues</h2>
         <p class="ds-section-desc" data-i18n="stepsDesc">
           Every program in either queue has its own post-install workflow that executes immediately after that specific program finishes installing. Select any mode below to inspect its pipeline:
         </p>
@@ -463,7 +464,7 @@
           <span>[NODE 02 // ADDITIONAL STEPS DISPATCHER]</span>
           <div class="steps-mode-bar" role="tablist" aria-label="Additional Steps Modes">
             <button type="button" class="ds-chip-btn is-active" id="step-tab-0" role="tab" aria-selected="true" onclick="selectStepMode(0)" data-i18n="sTab1">1. Copy &amp; Replace</button>
-            <button type="button" class="ds-chip-btn" id="step-tab-1" role="tab" aria-selected="false" onclick="selectStepMode(1)" data-i18n="sTab2">2. Move &amp; Replace</button>
+            <button type="button" class="ds-chip-btn" id="step-tab-1" role="tab" aria-selected="false" onclick="selectStepMode(1)" data-i18n="sTab2">2. Saved queues</button>
             <button type="button" class="ds-chip-btn" id="step-tab-2" role="tab" aria-selected="false" onclick="selectStepMode(2)" data-i18n="sTab3">3. Run Program &amp; Wait</button>
             <button type="button" class="ds-chip-btn" id="step-tab-3" role="tab" aria-selected="false" onclick="selectStepMode(3)" data-i18n="sTab4">4. Backup from Current OS</button>
           </div>
@@ -508,13 +509,9 @@
           <!-- Mode 2 Panel -->
           <div class="step-mode-panel" id="step-panel-1" role="tabpanel">
             <div>
-              <span class="ds-mono" style="font-size:0.74rem;color:var(--ink-muted);" data-i18n="s2Badge">MODE 2 • SAFE MULTI-DESTINATION MOVE</span>
-              <h3 style="font-family:var(--font-display);font-size:var(--text-h3);margin-block:0.25rem 0.4rem;" data-i18n="s2Title">
-                2. Move &amp; Replace (Zero Data-Loss Guarantee)
-              </h3>
-              <p style="font-size:var(--text-sm);color:var(--ink-muted);" data-i18n="s2Desc">
-                Copies your selected files or folders to all target destination directories first, and only deletes the original source after verifying that every single destination copy succeeded 100%.
-              </p>
+              <span class="ds-mono" style="font-size:0.74rem;color:var(--ink-muted);" data-i18n="s2Badge">V1.2 • MIGRATION</span>
+              <h3 style="font-family:var(--font-display);font-size:var(--text-h3);margin-block:0.25rem 0.4rem;" data-i18n="s2Title">2. Updating saved queues</h3>
+              <p style="font-size:var(--text-sm);color:var(--ink-muted);" data-i18n="s2Desc">Saved move steps now copy and replace matching files. Originals stay in place. You can also open a program and wait for it to close.</p>
             </div>
             <div class="pipe-schematic">
               <div class="pipe-box">
@@ -522,7 +519,7 @@
                 <code style="font-weight:700;">ThemePack_v2\*</code>
               </div>
               <div class="pipe-mid">
-                <span class="ds-mono" style="background:var(--site-accent);color:var(--ink-on-accent);padding:0.12rem 0.5rem;border-radius:var(--radius-sm);border:1px solid var(--ink);font-weight:700;font-size:0.7rem;">Verified Move ✓</span>
+                <span class="ds-mono" style="background:var(--site-accent);color:var(--ink-on-accent);padding:0.12rem 0.5rem;border-radius:var(--radius-sm);border:1px solid var(--ink);font-weight:700;font-size:0.7rem;">Copy ✓</span>
                 <svg class="pipe-line-svg" viewBox="0 0 180 24" aria-hidden="true">
                   <line x1="8" y1="12" x2="172" y2="12" stroke="var(--rule-strong)" stroke-width="2" stroke-dasharray="4 4"/>
                   <line class="pipe-line-draw" x1="8" y1="12" x2="172" y2="12"/>
@@ -532,12 +529,10 @@
               </div>
               <div class="pipe-box">
                 <span class="ds-mono" style="font-size:0.68rem;color:var(--ink-muted);display:block;">DEST #1 &amp; DEST #2</span>
-                <code style="font-weight:700;">Copy Verified ➔ Cleanup Source</code>
+                <code style="font-weight:700;">Original retained</code>
               </div>
             </div>
-            <div class="step-example-note" data-i18n="s2Ex">
-              <strong>Real Example:</strong> Moving downloaded plugin bundles or media assets into multiple application directories and cleaning up the temporary staging folder automatically.
-            </div>
+            <div class="step-example-note" data-i18n="s2Ex">Review any workflow that relied on automatic removal of the source files.</div>
           </div>
 
           <!-- Mode 3 Panel -->
@@ -811,122 +806,8 @@
     <!-- ========================================================================
          STATION 04: RELEASE CHANGELOG & LIVE GITHUB API FEED
          ======================================================================== -->
-    <section class="ds-section" id="changelog-section" style="border-block-end:none;">
-      <div class="changelog-header-row">
-        <div class="ds-section-header">
-          <div class="ds-station-index">
-            <span class="ds-station-num">04</span>
-            <span id="changelog-tag" data-i18n="changelogTag">RELEASE NOTES • v1.2.0</span>
-          </div>
-          <h2 class="ds-section-title" data-i18n="changelogTitle">What's New &amp; Fixed in AutoDeploy</h2>
-          <p class="ds-section-desc" data-i18n="changelogDesc">
-            Latest stability, unattended execution, 64-bit concurrency, and multilingual batch script improvements:
-          </p>
-        </div>
-
-        <a href="https://github.com/Esam-Haraz/AutoDeploy/releases" target="_blank" rel="noopener noreferrer" class="ds-btn ds-btn-secondary" id="changelog-gh-link">
-          <span data-i18n="changelogGhLink">View Releases on GitHub ↗</span>
-        </a>
-      </div>
-
-      <div class="changelog-grid">
-        <!-- Category 1 -->
-        <article class="ds-node">
-          <span class="ds-port is-active ds-port-top"></span>
-          <div class="ds-node-header">
-            <span>[CHANGELOG 01 // UNATTENDED FLOW]</span>
-            <span class="ds-release-tag">v1.2.0</span>
-          </div>
-          <div class="ds-node-body">
-            <h3 style="font-family:var(--font-display);font-size:var(--text-h3);margin-block-end:var(--space-3);" data-i18n="cl1Title">
-              Unattended Deployment &amp; Update Handling
-            </h3>
-            <ul class="cl-list">
-              <li class="cl-item">
-                <div class="cl-item-title" data-i18n="cl1Item1Title">✓ Smart Unattended Timeout</div>
-                <p class="cl-item-desc" data-i18n="cl1Item1Desc">
-                  If an update prompt times out without user input during <code>Silent Setup</code>, AutoDeploy now assumes the session is unattended, keeps the local version, and automatically skips update checks for the remaining items in that phase instead of waiting 60 seconds per app.
-                </p>
-              </li>
-              <li class="cl-item">
-                <div class="cl-item-title" data-i18n="cl1Item2Title">✓ Automatic Reset for Custom Setup</div>
-                <p class="cl-item-desc" data-i18n="cl1Item2Desc">
-                  Update prompts are automatically re-enabled when <code>Phase 2 (Custom Setup)</code> begins so interactive installations always check for updates normally.
-                </p>
-              </li>
-            </ul>
-          </div>
-        </article>
-
-        <!-- Category 2 -->
-        <article class="ds-node">
-          <span class="ds-port is-active ds-port-top"></span>
-          <div class="ds-node-header">
-            <span>[CHANGELOG 02 // STABILITY &amp; MUTEX]</span>
-            <span class="ds-release-tag">v1.2.0</span>
-          </div>
-          <div class="ds-node-body">
-            <h3 style="font-family:var(--font-display);font-size:var(--text-h3);margin-block-end:var(--space-3);" data-i18n="cl2Title">
-              Stability, Window Closing &amp; Concurrency
-            </h3>
-            <ul class="cl-list">
-              <li class="cl-item">
-                <div class="cl-item-title" data-i18n="cl2Item1Title">✓ Safe Stop &amp; Close Flow</div>
-                <p class="cl-item-desc" data-i18n="cl2Item1Desc">
-                  Fixed a race condition between <code>QThread.finished</code> and <code>isRunning()</code> when stopping a deployment or closing the window mid-run. Clicking Close (✕ / Alt+F4) while stopping now waits cleanly for the active step to finish before exiting.
-                </p>
-              </li>
-              <li class="cl-item">
-                <div class="cl-item-title" data-i18n="cl2Item2Title">✓ Readable Close Confirmation Dialog</div>
-                <p class="cl-item-desc" data-i18n="cl2Item2Desc">
-                  Applied a high-contrast dark theme to the "Deployment in Progress" confirmation prompt so text and buttons are clearly visible.
-                </p>
-              </li>
-              <li class="cl-item">
-                <div class="cl-item-title" data-i18n="cl2Item3Title">✓ 64-Bit Safe Single-Instance Mutex</div>
-                <p class="cl-item-desc" data-i18n="cl2Item3Desc">
-                  Updated <code>CreateMutexW</code> / <code>CloseHandle</code> bindings with explicit 64-bit <code>ctypes</code> signatures (<code>use_last_error=True</code>), proper <code>ERROR_ACCESS_DENIED</code> handling for elevated instances, and fail-open behavior on unexpected OS mutex errors.
-                </p>
-              </li>
-              <li class="cl-item">
-                <div class="cl-item-title" data-i18n="cl2Item4Title">✓ Crash Dialog Rate-Limiting</div>
-                <p class="cl-item-desc" data-i18n="cl2Item4Desc">
-                  All unhandled exceptions continue to be written to <code>crash_log.txt</code>, while modal error popups are now limited to at most once every 30 seconds to prevent dialog stacking.
-                </p>
-              </li>
-            </ul>
-          </div>
-        </article>
-
-        <!-- Category 3 -->
-        <article class="ds-node">
-          <span class="ds-port is-active ds-port-top"></span>
-          <div class="ds-node-header">
-            <span>[CHANGELOG 03 // BATCH &amp; LOGS]</span>
-            <span class="ds-release-tag">v1.2.0</span>
-          </div>
-          <div class="ds-node-body">
-            <h3 style="font-family:var(--font-display);font-size:var(--text-h3);margin-block-end:var(--space-3);" data-i18n="cl3Title">
-              Batch Runner &amp; Logging Improvements
-            </h3>
-            <ul class="cl-list">
-              <li class="cl-item">
-                <div class="cl-item-title" data-i18n="cl3Item1Title">✓ Arabic / UTF-8 Batch Path Fix</div>
-                <p class="cl-item-desc" data-i18n="cl3Item1Desc">
-                  Added <code>re.ASCII</code> flags to regex substitutions in the <code>.bat</code> / <code>.cmd</code> runner so UTF-8 multibyte characters (such as Arabic filenames) are never misinterpreted as whitespace during automatic <code>%~dp0</code> path quoting or <code>pause</code> bypassing.
-                </p>
-              </li>
-              <li class="cl-item">
-                <div class="cl-item-title" data-i18n="cl3Item2Title">✓ Cleaner Logs</div>
-                <p class="cl-item-desc" data-i18n="cl3Item2Desc">
-                  Removed duplicate exit code <code>1638</code> ("already installed") log messages and ensured the storage path note is always included in exported log files without duplicating it in the UI console.
-                </p>
-              </li>
-            </ul>
-          </div>
-        </article>
-      </div>
-    </section>
+    <section hidden>
+</section>
 
   </main>
 
@@ -1001,7 +882,7 @@
 
       <div class="ds-copyright-bar">
         <span data-i18n="footerCopy">Copyright © 2026 Esam Haraz. All rights reserved.</span>
-        <span class="ds-mono">Design System v1.1 (Pipeline) • AutoDeploy • Python • PyQt6 • Win32 API</span>
+        <span class="ds-mono">AutoDeploy <bdi data-release="AutoDeploy" dir="ltr">v1.2</bdi> • Python • PyQt6 • Win32 API</span>
       </div>
     </div>
   </footer>
@@ -1014,8 +895,8 @@
       en: {
         skipLink: "Skip to main content",
         heroTag: "ZERO-DEPENDENCY WINDOWS 10 / 11 UTILITY",
-        heroHeadline: 'Automate Your Entire Post-Format Setup in <span class="ds-accent-box">One Click.</span>',
-        heroSummary: 'Stop wasting hours clicking "Next" after every Windows format. AutoDeploy combines a universal binary silent-switch detector, multi-destination file/config restoration, AppData OS snapshots, and winget auto-updates inside a standalone executable.',
+        heroHeadline: "AutoDeploy simulator",
+        heroSummary: "Explore a sample installation queue. This browser demo does not install software.",
         ctaDownload: "Download AutoDeploy.exe",
         ctaGithub: "View on GitHub ↗",
         lblVersion: "VERSION:",
@@ -1051,20 +932,20 @@
         q2Pt3: "Immediately executes any configured Post-Install Additional Steps once the setup window closes.",
         q2Pt4: "Smart Queue Move: Dragging an item from Silent to Custom preserves all of its configured Additional Steps.",
         stepsTag: "POST-INSTALL AUTOMATION ENGINE",
-        stepsTitle: "Additional Steps — 4 Post-Install Pipeline Modes",
+        stepsTitle: "Post-install actions and saved queues",
         stepsDesc: "Every program in either queue has its own post-install workflow that executes immediately after that specific program finishes installing. Select any mode below to inspect its pipeline:",
         sTab1: "1. Copy & Replace",
-        sTab2: "2. Move & Replace",
+        sTab2: "2. Saved queues",
         sTab3: "3. Run Program & Wait",
         sTab4: "4. Backup from Current OS",
         s1Badge: "MODE 1 • MULTI-SOURCE / MULTI-DESTINATION COPY",
         s1Title: "1. Copy & Replace (Preserves Original Files)",
         s1Desc: "Select multiple source files or entire folders at once and copy them into one or more destination directories immediately after the program finishes installing.",
         s1Ex: "<strong>Real Example:</strong> Automatically copying a license file (<code>revouninstallerpro5.lic</code>) or custom configuration file into <code>ProgramData</code> right after Revo Uninstaller finishes installing—while keeping <code>C:\\ProgramData</code> hidden.",
-        s2Badge: "MODE 2 • SAFE MULTI-DESTINATION MOVE",
-        s2Title: "2. Move & Replace (Zero Data-Loss Guarantee)",
-        s2Desc: "Copies your selected files or folders to all target destination directories first, and only deletes the original source after verifying that every single destination copy succeeded 100%.",
-        s2Ex: "<strong>Real Example:</strong> Moving downloaded plugin bundles or media assets into multiple application directories and cleaning up the temporary staging folder automatically.",
+        s2Badge: "V1.2 • MIGRATION",
+        s2Title: "2. Updating saved queues",
+        s2Desc: "Saved move steps now copy and replace matching files. Originals stay in place. You can also open a program and wait for it to close.",
+        s2Ex: "Review any workflow that relied on automatic removal of the source files.",
         s3Badge: "MODE 3 • SEQUENTIAL PROCESS CHAINING",
         s3Title: "3. Run Program (Wait Until Closed)",
         s3Desc: "Launches a dependent .exe, .msi, .bat, .reg, or .ps1 utility right after the main program installs, pausing the deployment queue until you close that secondary tool.",
@@ -1102,7 +983,7 @@
         ch8Title: "#08 — App Failing to Open on Bare-Metal Windows",
         ch8Cause: "PyQt6 requires Visual C++ runtime DLLs (msvcp140.dll, vcruntime140.dll) that do not exist on a fresh Windows install before drivers are installed.",
         ch8Sol: "Bundles the required Visual C++ DLLs directly inside the standalone <code>AutoDeploy.exe</code> binary during PyInstaller compilation so it runs from second one.",
-        changelogTag: "RELEASE NOTES • v1.2.0",
+        changelogTag: "RELEASE NOTES • v1.2",
         changelogTitle: "What's New & Fixed in AutoDeploy",
         changelogDesc: "Latest stability, unattended execution, 64-bit concurrency, and multilingual batch script improvements:",
         changelogGhLink: "View Releases on GitHub ↗",
@@ -1142,8 +1023,8 @@
       ar: {
         skipLink: "تخطي إلى المحتوى الرئيسي",
         heroTag: "أداة ويندوز 10 / 11 مستقلة بدون مكتبات خارجية",
-        heroHeadline: 'أتمتة تثبيت برامجك وإعداداتك بعد الفورمات <span class="ds-accent-box">بضغطة واحدة.</span>',
-        heroSummary: "وفّر ساعات من الضغط اليدوي على Next بعد كل فورمات. يجمع AutoDeploy بين محرك اكتشاف الأوامر الصامتة الشامل، واسترجاع ملفات التفعيل والإعدادات، وأخذ نسخة احتياطية من AppData، والتحديث التلقائي عبر winget في ملف تنفيذي واحد مستقل.",
+        heroHeadline: "محاكاة برنامج ⁦AutoDeploy⁩",
+        heroSummary: "جرّب قائمة تثبيت تجريبية. لا تثبّت المحاكاة أي برامج على جهازك.",
         ctaDownload: "تحميل AutoDeploy.exe مباشرة",
         ctaGithub: "صفحة المشروع على GitHub ↗",
         lblVersion: "الإصدار:",
@@ -1179,20 +1060,20 @@
         q2Pt3: "ينفذ جميع الخطوات الإضافية (Additional Steps) الخاصة بالبرنامج فور إغلاق نافذة التثبيت.",
         q2Pt4: "نقل ذكي بين القوائم: عند نقل برنامج من الصامت للمخصص يحتفظ بكامل خطواته الإضافية المحفوظة.",
         stepsTag: "محرك مهام ما بعد التثبيت",
-        stepsTitle: "Additional Steps — 4 أوضاع ذكية لما بعد التثبيت",
+        stepsTitle: "خطوات ما بعد التثبيت والقوائم المحفوظة",
         stepsDesc: "يمتلك كل برنامج قائمة مهام خاصة به تُنفذ تلقائياً فور انتهاء تثبيته. اضغط على أي وضع بالأسفل لمشاهدة طريقة عمله بالمثال العملي:",
         sTab1: "1. Copy & Replace",
-        sTab2: "2. Move & Replace",
+        sTab2: "2. القوائم المحفوظة",
         sTab3: "3. Run Program & Wait",
         sTab4: "4. Backup from Current OS",
         s1Badge: "الوضع الأول • نسخ واستبدال متعدد المصادر والوجهات",
         s1Title: "1. Copy & Replace (نسخ مع الاحتفاظ بالملف الأصلي)",
         s1Desc: "تحديد ملف أو عدة ملفات وفولدرات دفعة واحدة ونسخها إلى فولدر وجهة واحد أو عدة فولدرات فور انتهاء تثبيت البرنامج.",
         s1Ex: "<strong>مثال عملي:</strong> نسخ ملف التفعيل (<code>revouninstallerpro5.lic</code>) تلقائياً إلى مجلد <code>ProgramData</code> فور انتهاء تثبيت Revo Uninstaller مع الحفاظ على إخفاء مجلد <code>C:\\ProgramData</code>.",
-        s2Badge: "الوضع الثاني • نقل متعدد الوجهات بضمان عدم فقدان البيانات",
-        s2Title: "2. Move & Replace (نقل واستبدال آمن 100%)",
-        s2Desc: "ينسخ الملفات أو الفولدرات المحددة إلى جميع فولدرات الوجهة أولاً، ولا يحذف الملف الأصلي إلا بعد التأكد التام من نجاح النسخ في كل الوجهات.",
-        s2Ex: "<strong>مثال عملي:</strong> نقل حزم إضافات (Plugins) أو قوالب جاهزة إلى داخل فولدر البرنامج بعد تثبيته وتنظيف الفولدر المؤقت تلقائياً.",
+        s2Badge: "الإصدار 1.2",
+        s2Title: "2. تحديث القوائم المحفوظة",
+        s2Desc: "خطوات النقل المحفوظة تنسخ الملفات الآن وتستبدل المطابق منها مع الاحتفاظ بالأصل. ويمكن فتح برنامج وانتظار إغلاقه.",
+        s2Ex: "راجع أي خطوات كانت تعتمد على حذف الملفات الأصلية تلقائيًا.",
         s3Badge: "الوضع الثالث • ربط البرامج التابعة والباتشات بالتتابع",
         s3Title: "3. Run Program (تشغيل برنامج والانتظار حتى إغلاقه)",
         s3Desc: "فتح أداة فرعية (.exe, .msi, .bat, .reg, .ps1) فور انتهاء تثبيت البرنامج الأساسي، وإيقاف الطابور مؤقتاً حتى تغلق هذه الأداة يدوياً.",
@@ -1230,7 +1111,7 @@
         ch8Title: "#08 — عدم فتح البرنامج على ويندوز خام لنقص ملفات C++",
         ch8Cause: "مكتبات الواجهة تحتاج ملفات msvcp140.dll و vcruntime140.dll غير الموجودة في الويندوز الخام قبل تثبيت التعريفات.",
         ch8Sol: "دمج ملفات الـ DLL الأساسية داخل ملف <code>AutoDeploy.exe</code> نفسه أثناء البناء بـ PyInstaller ليعمل فوراً من أول ثانية بعد الفورمات.",
-        changelogTag: "ملاحظات الإصدار • v1.2.0",
+        changelogTag: "ملاحظات الإصدار • v1.2",
         changelogTitle: "أبرز التحديثات والإصلاحات في AutoDeploy",
         changelogDesc: "أحدث التحسينات الهندسية في التثبيت التلقائي، واستقرار الإغلاق، ودعم أنظمة 64-bit والمسارات العربية:",
         changelogGhLink: "عرض جميع الإصدارات على GitHub ↗",
