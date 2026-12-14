@@ -327,7 +327,7 @@ ${name ? `      <ComputerName>${escape(name)}</ComputerName>\n` : ""}      <Time
   new MutationObserver(syncLanguage).observe(root,{attributes:true,attributeFilter:["lang"]});
   new MutationObserver(()=> {
     $("ub-demo").dataset.theme=root.dataset.theme;
-    document.querySelector('meta[name="theme-color"]').content=root.dataset.theme==="dark"?"#17120e":"#faf5ee";
+    document.querySelector('meta[name="theme-color"]').content=getComputedStyle(root).getPropertyValue("--paper").trim();
   }).observe(root,{attributes:true,attributeFilter:["data-theme"]});
   $("ub-demo").hidden=false;
   syncLanguage();

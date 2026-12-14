@@ -6,19 +6,19 @@
   <title>UnattendBuilder - Windows Answer Files &amp; Ventoy Setup</title>
   <meta name="description" content="Explore UnattendBuilder through an interactive demo. Prepare and validate Windows 10/11 autounattend.xml files in 16 configuration sections, with Ventoy USB integration.">
   <meta name="author" content="Esam Haraz">
-  <meta name="theme-color" content="#faf5ee">
+  <meta name="theme-color" content="#080e1b">
   <link rel="canonical" href="https://esam-haraz.github.io/Desktop-Tools/assets/projects/unattendbuilder/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="UnattendBuilder - Configure Windows Before Installation">
   <meta property="og:description" content="16 configuration sections, XML preview and validation, and Ventoy USB integration. Disk selection and partitioning remain manual.">
   <meta property="og:url" content="https://esam-haraz.github.io/Desktop-Tools/assets/projects/unattendbuilder/">
-  <meta property="og:image" content="https://esam-haraz.github.io/Desktop-Tools/assets/work/unattendbuilder.webp">
-  <meta property="og:image:width" content="1024">
-  <meta property="og:image:height" content="687">
+  <meta property="og:image" content="https://esam-haraz.github.io/Desktop-Tools/assets/work/unattendbuilder.jpg">
+  <meta property="og:image:width" content="1122">
+  <meta property="og:image:height" content="792">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="UnattendBuilder - Windows Answer Files &amp; Ventoy">
-  <meta name="twitter:image" content="https://esam-haraz.github.io/Desktop-Tools/assets/work/unattendbuilder.webp">
-  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <meta name="twitter:image" content="https://esam-haraz.github.io/Desktop-Tools/assets/work/unattendbuilder.jpg">
+  <link rel="icon" type="image/png" href="../../work/unattendbuilder.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="../../ds.css">
@@ -40,11 +40,14 @@
   <script src="../../ds.js" defer></script>
   <script src="../../desktop.js" defer></script>
   <script src="./unattendbuilder.js" defer></script>
+<link rel="stylesheet" href="../../edition.css">
+<script defer src="../../edition.js"></script>
+<script defer src="../../releases.js"></script>
 </head>
 <body>
   <a class="ds-skip-link" href="#main-content" data-i18n="skip">Skip to main content</a>
   <header class="ds-header">
-    <a class="ds-brand" href="#main-content"><img src="./icon.svg" width="36" height="36" alt=""><span>UnattendBuilder</span></a>
+    <a class="ds-brand" href="#main-content"><img src="../../work/unattendbuilder.png" width="36" height="36" alt=""><span>UnattendBuilder</span></a>
     <nav class="ds-mini-graph" id="ds-mini-graph" aria-label="Navigate the four sites">
       <a class="ds-mini-node" href="https://esam-haraz.github.io/hub/">Services Hub</a>
       <a class="ds-mini-node" href="../../../" aria-current="page">Desktop Tools</a>
@@ -59,11 +62,12 @@
   <div class="ds-top-progress" aria-hidden="true"><div class="ds-top-progress-fill"></div></div>
   <main id="main-content" class="dt-container">
     <a href="../../../" class="dt-button dt-back" data-i18n="back">← All desktop tools</a>
-    <section class="ub-hero" aria-labelledby="hero-title">
+    <section class="front show release" id="changelog-section"><div><div class="stamp">UnattendBuilder / <bdi data-release="UnattendBuilder" dir="ltr">v1.2</bdi></div><h2><span class="eng">What’s new in 1.2</span><span class="ara" lang="ar">الجديد في إصدار 1.2</span></h2>
+ <ul><li><span class="eng">Navigate 16 sections from the new sidebar. Change language or theme without losing your place.</span><span class="ara" lang="ar">تنقّل بين 16 قسمًا من القائمة الجانبية الجديدة، وبدّل اللغة أو المظهر دون مغادرة القسم الحالي.</span></li><li><span class="eng">Choose Windows 10 or 11 and access Ventoy USB from the top bar.</span><span class="ara" lang="ar">اختر ويندوز 10 أو 11 وافتح إعدادات فلاشة ⁦Ventoy⁩ من الشريط العلوي.</span></li><li><span class="eng">Save a profile, preview XML and export autounattend.xml from the fixed bottom bar.</span><span class="ara" lang="ar">احفظ إعداداتك وعاين ملف ⁦XML⁩ وصدّر ⁦autounattend.xml⁩ من الشريط السفلي الثابت.</span></li></ul><div class="links"><span class="download-pair"><a class="go" href="https://github.com/Esam-Haraz/UnattendBuilder/releases/latest/download/UnattendBuilder.exe"><span class="eng">Download</span><span class="ara" lang="ar">تحميل</span> ↓</a><bdi data-release="UnattendBuilder" dir="ltr">v1.2</bdi></span><a href="#demo-heading"><span class="eng">Try the demo</span><span class="ara" lang="ar">جرّب المحاكاة</span> ↓</a></div></div><a class="capture" href="../../work/unattendbuilder.jpg" target="_blank" rel="noopener"><img src="../../work/unattendbuilder.jpg" alt="UnattendBuilder v1.2" width="1122" height="792"></a></section><section class="ub-hero" aria-labelledby="hero-title">
       <h1 id="hero-title">UnattendBuilder</h1>
       <p class="dt-intro" data-i18n="lead">Configure Windows before you install it. Create and validate autounattend.xml through 16 explained sections, then export your file or apply it to a Ventoy USB.</p>
       <div class="dt-actions">
-        <a class="dt-button dt-button--primary" href="https://github.com/Esam-Haraz/UnattendBuilder/releases/latest/download/UnattendBuilder.exe" data-i18n="download">Download UnattendBuilder.exe ↓</a>
+        <span class="download-pair"><a class="dt-button dt-button--primary" href="https://github.com/Esam-Haraz/UnattendBuilder/releases/latest/download/UnattendBuilder.exe" data-i18n="download">Download UnattendBuilder.exe ↓</a><bdi data-release="UnattendBuilder" dir="ltr">v1.2</bdi></span>
         <a class="dt-button" href="https://github.com/Esam-Haraz/UnattendBuilder" data-i18n="github">Read the project on GitHub ↗</a>
       </div>
       <div class="dt-capabilities"><span>Windows 10 / 11</span><span data-i18n="portable">Standalone .EXE</span><span>EN / AR · RTL</span></div>
@@ -114,7 +118,7 @@
           <article><h3 data-i18n="flow2Title">02 · Preview and validate</h3><p data-i18n="flow2Body">Inspect the UTF-8 XML before exporting. The application checks computer names, local usernames, and product keys.</p></article>
           <article><h3 data-i18n="flow3Title">03 · Export or apply to Ventoy</h3><p data-i18n="flow3Body">Export autounattend.xml, or select a detected Ventoy drive and Windows ISO to copy the file and merge the auto-install configuration.</p></article>
         </div>
-        <figure class="dt-detail-shot" data-tilt><img src="../../work/unattendbuilder.webp" width="1024" height="687" alt="The actual UnattendBuilder Windows application" data-i18n-alt="imageAlt" loading="lazy" decoding="async"><figcaption data-i18n="imageCaption">The actual desktop application. The interactive demo above is an adaptation for this website.</figcaption></figure>
+        <figure class="dt-detail-shot" data-tilt><img src="../../work/unattendbuilder.jpg" width="1122" height="792" alt="The actual UnattendBuilder Windows application" data-i18n-alt="imageAlt" loading="lazy" decoding="async"><figcaption data-i18n="imageCaption">The actual desktop application. The interactive demo above is an adaptation for this website.</figcaption></figure>
       </div>
     </section>
     <section class="dt-section" aria-labelledby="config-heading">
@@ -157,7 +161,7 @@
         <details><summary data-i18n="faq5q">Does an edition key activate Windows?</summary><p data-i18n="faq5a">No. Microsoft's generic installation keys select an edition; they do not activate Windows or provide a license.</p></details>
         <details><summary data-i18n="faq6q">Can this website export my installation file?</summary><p data-i18n="faq6a">No. The demo provides an illustrative preview only. Download the application for complete XML generation, profile persistence, validation, and USB integration.</p></details>
       </div>
-      <div class="dt-contact-panel"><div><h2 data-i18n="readyTitle">Prepare your next Windows setup.</h2><p data-i18n="readyBody">Read the documentation, review your options, and generate a file in the desktop application.</p></div><a class="dt-button dt-button--primary" href="https://github.com/Esam-Haraz/UnattendBuilder/releases/latest/download/UnattendBuilder.exe" data-i18n="download">Download UnattendBuilder.exe ↓</a></div>
+      <div class="dt-contact-panel"><div><h2 data-i18n="readyTitle">Prepare your next Windows setup.</h2><p data-i18n="readyBody">Read the documentation, review your options, and generate a file in the desktop application.</p></div><span class="download-pair"><a class="dt-button dt-button--primary" href="https://github.com/Esam-Haraz/UnattendBuilder/releases/latest/download/UnattendBuilder.exe" data-i18n="download">Download UnattendBuilder.exe ↓</a><bdi data-release="UnattendBuilder" dir="ltr">v1.2</bdi></span></div>
     </section>
   </main>
   <footer class="dt-footer dt-container"><div><strong>UnattendBuilder</strong><p data-i18n="footer">A Windows utility by Esam Haraz.</p></div><div class="dt-actions"><a class="dt-button" href="../../../" data-i18n="allTools">All desktop tools ↗</a><a class="dt-button" href="https://github.com/Esam-Haraz/UnattendBuilder" data-i18n="docs">Documentation ↗</a><a class="dt-button" href="https://esam-haraz.github.io/hub/#contact" data-i18n="contact">Contact ↗</a></div><small>© 2026 Esam Haraz.</small></footer>
